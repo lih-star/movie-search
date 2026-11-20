@@ -5,6 +5,7 @@ import type { Movie } from "../types/movie";
 import MovieCard from "../components/movieCard/movieCards";
 import SearchBar from "../components/searchBar/searchBar";
 import styles from "./App.module.css";
+import { Link } from "react-router-dom";
 
 function App() {
   const navigate = useNavigate();
@@ -18,7 +19,12 @@ function App() {
 
   return (
     <main className={styles.container}>
-      <h1>인기 영화</h1>
+      <div className={styles.headerContainer}>
+        <h1>인기 영화</h1>
+        <Link to="/favorites" className={styles.favoritesLink}>
+          즐겨찾기
+        </Link>
+      </div>
       <SearchBar
         onSearch={(q) => q && navigate(`/search?q=${encodeURIComponent(q)}`)}
       />

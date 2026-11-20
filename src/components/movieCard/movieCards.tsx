@@ -1,4 +1,5 @@
 import type { Movie } from "../../types/movie"
+import FavoriteButton from "../favoriteButton/favoriteButton";
 import styles from "./movieCards.module.css";
 import { Link } from "react-router-dom";
 
@@ -33,6 +34,9 @@ function MovieCard({ movie }: Props) {
             ⭐ {movie.vote_average.toFixed(1)}
             {year && ` · ${year}`}
           </p>
+          <div className={styles["movie-card__favorite"]}>
+            <FavoriteButton movie={movie} />
+          </div>
         </div>
       </article>
     </Link>

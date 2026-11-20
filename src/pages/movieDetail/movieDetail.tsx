@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { getMovie } from "../../api/tmdb";
+import FavoriteButton from "../../components/favoriteButton/favoriteButton";
 import type { MovieDetail as MovieDetailType } from "../../types/movie";
 import styles from "./MovieDetail.module.css";
 
@@ -42,6 +43,10 @@ export default function MovieDetail() {
 
         <div className={styles.info}>
           <h1>{movie.title}</h1>
+          <div className={styles.titleRow}>
+            <h1>{movie.title}</h1>
+            <FavoriteButton movie={movie} />
+          </div>
           {movie.tagline && <p className={styles.tagline}>{movie.tagline}</p>}
 
           <p className={styles.meta}>

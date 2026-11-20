@@ -5,6 +5,7 @@ import "./index.css";
 import App from "./pages/App.tsx";
 import MovieDetail from "./pages/movieDetail/movieDetail.tsx";
 import SearchPage from "./pages/searchPage/searchPage.tsx";
+import Favorites from "./pages/favorites/favorites.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -13,6 +14,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/" element={<App />} />
         <Route path="/search" element={<SearchPage/>} />
         <Route path="/movie/:id" element={<MovieDetail />} />
+        <Route path="/favorites" element={<Favorites />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,
