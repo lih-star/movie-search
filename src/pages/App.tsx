@@ -1,21 +1,15 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { getPopular } from "../api/tmdb";
-import type { Movie } from "../types/movie";
 import MovieCard from "../components/movieCard/movieCards";
 import SearchBar from "../components/searchBar/searchBar";
+import InfiniteSentinel from "../components/infiniteSentinel/infiniteSentinel";
+import { useInfiniteMovies } from "../hooks/useInfiniteMovies";
 import styles from "./App.module.css";
-import { Link } from "react-router-dom";
 
 function App() {
   const navigate = useNavigate();
-  const [movies, setMovies] = useState<Movie[]>([]);
-
-  useEffect(() => {
-    getPopular()
-      .then((data) => setMovies(data.results))
-      .catch(console.error);
-  }, []);
+  const { movies, loading, error, hasMore, loadMore, retry } =
+    useInfiniteMovies((page, signal) => getPopular(page, signal), "popular");
 
   return (
     <main className={styles.container}>
@@ -28,11 +22,25 @@ function App() {
       <SearchBar
         onSearch={(q) => q && navigate(`/search?q=${encodeURIComponent(q)}`)}
       />
+
       <div className={styles.movieGrid}>
         {movies.map((m) => (
           <MovieCard key={m.id} movie={m} />
         ))}
       </div>
+
+      {loading && <p>불러오는 중...</p>}
+      {error && (
+        <p>
+          오류: {error} <button onClick={retry}>다시 시도</button>
+        </p>
+      )}
+      {!hasMore && movies.length > 0 && <p>마지막 영화까지 모두 봤어요.</p>}
+
+      <InfiniteSentinel
+        onVisible={loadMore}
+        disabled={loading || !!error || !hasMore}
+      />
     </main>
   );
 }

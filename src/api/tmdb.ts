@@ -16,8 +16,8 @@ async function request(
   return res.json();
 }
 
-export async function getPopular(page = 1) {
-  const data = await request("/movie/popular", { page: String(page) });
+export async function getPopular(page = 1, signal?: AbortSignal) {
+  const data = await request("/movie/popular", { page: String(page) }, signal);
   return MovieListSchema.parse(data);
 }
 

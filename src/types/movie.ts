@@ -30,3 +30,4 @@ export const MovieDetailSchema = z.object({
 
 export type Movie = z.infer<typeof MovieSchema>;
 export type MovieDetail = z.infer<typeof MovieDetailSchema>;
+export type MovieList = z.infer<typeof MovieListSchema>;
