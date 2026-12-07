@@ -16,7 +16,7 @@ export default function InfiniteSentinel({ onVisible, disabled }: Props) {
       ([entry]) => {
         if (entry.isIntersecting) onVisible();
       },
-      { rootMargin: "10px" },
+      { rootMargin: "400px" },
     );
 
     observer.observe(el);

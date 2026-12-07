@@ -1,4 +1,8 @@
-import { MovieListSchema, MovieDetailSchema } from "../types/movie";
+import { MovieListSchema,
+         MovieDetailSchema, 
+        MovieCreditsSchema,
+        type CastMember 
+}       from "../types/movie";
 
 const BASE = "https://api.themoviedb.org/3";
 
@@ -32,4 +36,12 @@ export async function searchMovies(query: string, page = 1, signal?: AbortSignal
 
 export const getMovie = async (id: string) =>
   MovieDetailSchema.parse(await request(`/movie/${id}`));
+
+export async function getMovieCredits(
+  movieId: number,
+  signal?: AbortSignal,
+): Promise<CastMember[]> {
+  const data = await request(`/movie/${movieId}/credits`, {}, signal);
+  return MovieCreditsSchema.parse(data).cast;
+}
 

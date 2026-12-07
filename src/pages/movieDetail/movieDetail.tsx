@@ -4,6 +4,7 @@ import { getMovie } from "../../api/tmdb";
 import FavoriteButton from "../../components/favoriteButton/favoriteButton";
 import type { MovieDetail as MovieDetailType } from "../../types/movie";
 import styles from "./MovieDetail.module.css";
+import Cast from "../../components/cast/cast";
 
 export default function MovieDetail() {
   const { id } = useParams<{ id: string }>();
@@ -42,7 +43,6 @@ export default function MovieDetail() {
         )}
 
         <div className={styles.info}>
-          <h1>{movie.title}</h1>
           <div className={styles.titleRow}>
             <h1>{movie.title}</h1>
             <FavoriteButton movie={movie} />
@@ -64,6 +64,7 @@ export default function MovieDetail() {
           <p>{movie.overview || "줄거리 정보가 없습니다."}</p>
         </div>
       </div>
+      <Cast movieId={movie.id} />
     </main>
   );
 }
