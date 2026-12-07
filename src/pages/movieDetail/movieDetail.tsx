@@ -5,6 +5,7 @@ import FavoriteButton from "../../components/favoriteButton/favoriteButton";
 import type { MovieDetail as MovieDetailType } from "../../types/movie";
 import styles from "./MovieDetail.module.css";
 import Cast from "../../components/cast/cast";
+import Trailer from "../../components/trailer/trailer";
 
 export default function MovieDetail() {
   const { id } = useParams<{ id: string }>();
@@ -65,6 +66,7 @@ export default function MovieDetail() {
         </div>
       </div>
       <Cast movieId={movie.id} />
+      <Trailer movieId={movie.id} />
     </main>
   );
 }

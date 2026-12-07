@@ -1,7 +1,9 @@
 import { MovieListSchema,
          MovieDetailSchema, 
         MovieCreditsSchema,
-        type CastMember 
+        MovieVideosSchema,
+        type CastMember,
+        type Video
 }       from "../types/movie";
 
 const BASE = "https://api.themoviedb.org/3";
@@ -45,3 +47,14 @@ export async function getMovieCredits(
   return MovieCreditsSchema.parse(data).cast;
 }
 
+export async function getMovieVideos(
+  movieId: number,
+  signal?: AbortSignal,
+): Promise<Video[]> {
+  const data = await request(
+    `/movie/${movieId}/videos`,
+    { include_video_language: "ko,en" },
+    signal,
+  );
+  return MovieVideosSchema.parse(data).results;
+}

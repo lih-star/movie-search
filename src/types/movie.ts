@@ -41,8 +41,21 @@ export const MovieCreditsSchema = z.object({
   cast: z.array(CastMemberSchema),
 });
 
+export const VideoSchema = z.object({
+  id: z.string(),
+  key: z.string(),
+  name: z.string(),
+  site: z.string(),
+  type: z.string(),
+  official: z.boolean(),
+});
+
+export const MovieVideosSchema = z.object({
+  results: z.array(VideoSchema),
+});
+
 export type Movie = z.infer<typeof MovieSchema>;
 export type MovieDetail = z.infer<typeof MovieDetailSchema>;
 export type MovieList = z.infer<typeof MovieListSchema>;
 export type CastMember = z.infer<typeof CastMemberSchema>;
-export type MovieCreditsResponse = z.infer<typeof MovieCreditsSchema>;
+export type Video = z.infer<typeof VideoSchema>;
