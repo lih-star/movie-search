@@ -1,0 +1,11 @@
+.poster {
+  aspect-ratio: 2 / 3;
+  background: #333;
+  border-radius: 8px;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}

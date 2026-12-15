@@ -4,6 +4,7 @@ import { searchMovies } from "../../api/tmdb";
 import type { Movie } from "../../types/movie";
 import MovieCard from "../../components/movieCard/movieCards";
 import SearchBar from "../../components/searchBar/searchBar";
+import MovieCardSkeleton from "../../components/movieCardSkeleton/movieCardSkeleton";
 import styles from "../App.module.css";
 
 export default function SearchPage() {
@@ -46,16 +47,18 @@ export default function SearchPage() {
       <SearchBar key={q} defaultValue={q} onSearch={handleSearch} />
 
       {error && <p>오류: {error}</p>}
-      {loading && <p>불러오는 중...</p>}
-      {!loading && !error && movies.length === 0 && (
-        <p>검색 결과가 없습니다.</p>
-      )}
-
       <div className={styles.movieGrid}>
         {movies.map((m) => (
           <MovieCard key={m.id} movie={m} />
         ))}
+
+        {loading &&
+          movies.length === 0 &&
+          Array.from({ length: 8 }, (_, i) => <MovieCardSkeleton key={i} />)}
       </div>
+      {!loading && !error && movies.length === 0 && (
+        <p>검색 결과가 없습니다.</p>
+      )}
     </main>
   );
 }

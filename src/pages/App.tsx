@@ -4,13 +4,14 @@ import MovieCard from "../components/movieCard/movieCards";
 import SearchBar from "../components/searchBar/searchBar";
 import InfiniteSentinel from "../components/infiniteSentinel/infiniteSentinel";
 import { useInfiniteMovies } from "../hooks/useInfiniteMovies";
+import MovieCardSkeleton from "../components/movieCardSkeleton/movieCardSkeleton";
 import styles from "./App.module.css";
 
 function App() {
   const navigate = useNavigate();
   const { movies, loading, error, hasMore, loadMore, retry } =
     useInfiniteMovies((page, signal) => getPopular(page, signal), "popular");
-
+    
   return (
     <main className={styles.container}>
       <div className={styles.headerContainer}>
@@ -27,9 +28,11 @@ function App() {
         {movies.map((m) => (
           <MovieCard key={m.id} movie={m} />
         ))}
-      </div>
 
-      {loading && <p>불러오는 중...</p>}
+        {loading &&
+          movies.length === 0 &&
+          Array.from({ length: 20 }, (_, i) => <MovieCardSkeleton key={i} />)}
+      </div>
       {error && (
         <p>
           오류: {error} <button onClick={retry}>다시 시도</button>
