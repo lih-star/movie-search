@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { getMovie } from "../../api/tmdb";
+import { getMovie, TmdbError } from "../../api/tmdb";
 import FavoriteButton from "../../components/favoriteButton/favoriteButton";
 import type { MovieDetail as MovieDetailType } from "../../types/movie";
-import styles from "./MovieDetail.module.css";
+import styles from "./movieDetail.module.css";
 import Cast from "../../components/cast/cast";
 import Trailer from "../../components/trailer/trailer";
+import NotFound from "../notFound/notFound";
 
 export default function MovieDetail() {
   const { id } = useParams<{ id: string }>();
@@ -13,18 +14,25 @@ export default function MovieDetail() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const [notFound, setNotFound] = useState(false);
+
   useEffect(() => {
     if (!id) return;
     setLoading(true);
     setError(null);
+    setNotFound(false);
 
     getMovie(id)
       .then(setMovie)
-      .catch((e) => setError(e.message))
+      .catch((e) => {
+        if (e instanceof TmdbError && e.status === 404) setNotFound(true); 
+        else setError(e.message);
+      })
       .finally(() => setLoading(false));
   }, [id]);
 
   if (loading) return <p className={styles.message}>불러오는 중...</p>;
+  if (notFound) return <NotFound message="영화를 찾을 수 없어요." />;
   if (error) return <p className={styles.message}>오류: {error}</p>;
   if (!movie) return null;
 

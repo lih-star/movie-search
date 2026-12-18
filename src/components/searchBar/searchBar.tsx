@@ -1,4 +1,4 @@
-import styles from "./SearchBar.module.css";
+import styles from "./searchBar.module.css";
 
 type Props = {
   defaultValue?: string;

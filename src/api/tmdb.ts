@@ -8,6 +8,15 @@ import { MovieListSchema,
 
 const BASE = "https://api.themoviedb.org/3";
 
+export class TmdbError extends Error {
+  status: number;
+
+  constructor(status: number, message: string) {
+    super(message);
+    this.status = status;
+  }
+}
+
 async function request(
   path: string,
   params: Record<string, string> = {},
@@ -18,7 +27,7 @@ async function request(
     headers: { Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}` },
     signal,
   });
-  if (!res.ok) throw new Error(`TMDB 요청 실패: ${res.status}`);
+  if (!res.ok) throw new TmdbError(res.status, `TMDB 요청 실패: ${res.status}`);
   return res.json();
 }
 

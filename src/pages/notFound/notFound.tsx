@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import styles from "./NotFound.module.css";
+import styles from "./notFound.module.css";
 
 type Props = { message?: string };
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getMovieCredits } from "../../api/tmdb";
 import type { CastMember } from "../../types/movie";
-import styles from "./Cast.module.css";
+import styles from "./cast.module.css";
 
 export default function Cast({ movieId }: { movieId: number }) {
   const [cast, setCast] = useState<CastMember[]>([]);
