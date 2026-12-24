@@ -24,7 +24,7 @@
 }
 
 .favoritesLink {
-  color: #e5e5e5;
+  color: inherit;
   text-decoration: none;
   padding: 8px 14px;
   border: 1px solid #444;

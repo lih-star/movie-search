@@ -1,73 +1,55 @@
-# React + TypeScript + Vite
+# 🎬영화 검색 사이트
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+TMDB API로 인기 영화와 검색 결과를 보여주는 사이트입니다.
 
-Currently, two official plugins are available:
+**배포 링크**: https://movie-site-ashy-eta.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![메인 화면](./main.png)
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 주요 기능
 
-## Expanding the ESLint configuration
+- 인기 영화 목록과 검색기능 (무한 스크롤)
+- 영화 상세 정보, 출연진, 트레일러
+- 로그인 없는 즐겨찾기 (localStorage)
+- 로딩 스켈레톤, 404 페이지
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 기술스택
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **React 19 / TypeScript / Vite / React Router**
+- **CSS Module**
+- **zod**
+- **Vercel**
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
+
+## 프로젝트 구조
+
+```
+/
+ src/
+├── api          # TMDB API 요청
+├── assets       # 로고 등 정적 파일
+├── components   # 재사용 컴포넌트 (카드, 검색창, 푸터 등)
+├── hooks        # 즐겨찾기, 무한 스크롤 커스텀 훅
+├── pages        # 라우트별 페이지
+├── types        # zod 스키마와 타입
+└── main.tsx     # 라우터 설정
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 실행방법
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+# 패키지 설치
+npm install
+
+# .env.example 참고하여 .env 작성
+
+# 개발 서버 실행(localhost:5173)
+npm run dev
 ```

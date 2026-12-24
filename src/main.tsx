@@ -7,6 +7,7 @@ import MovieDetail from "./pages/movieDetail/movieDetail.tsx";
 import SearchPage from "./pages/searchPage/searchPage.tsx";
 import Favorites from "./pages/favorites/favorites.tsx";
 import NotFound from "./pages/notFound/notFound.tsx";
+import Footer from "./components/footer/footer.tsx";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -18,6 +19,7 @@ createRoot(document.getElementById("root")!).render(
         <Route path="/favorites" element={<Favorites />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <Footer />
     </BrowserRouter>
   </StrictMode>,
 );
